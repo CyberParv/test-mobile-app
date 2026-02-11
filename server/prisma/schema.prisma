@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String        @id @default(uuid())
+  email            String        @unique
+  passwordHash     String
+  name             String?
+  avatarUrl        String?
+  timezone         String?
+  createdAt        DateTime      @default(now())
+  preferences      Json?
+  biometricEnabled Boolean?      @default(false)
+  workouts         Workout[]
+  dailySummaries   DailySummary[]
+  devices          Device[]
+  authTokens       AuthToken[]
+}
+
+model Workout {
+  id             String   @id @default(uuid())
+  userId         String
+  type           String
+  startTime      DateTime
+  endTime        DateTime?
+  durationSec    Int?
+  calories       Int?
+  steps          Int?
+  distanceMeters Float?
+  notes          String?
+  source         String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime?
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model DailySummary {
+  id             String   @id @default(uuid())
+  userId         String
+  date           DateTime
+  steps          Int
+  activeCalories Int?
+  totalCalories  Int?
+  distanceMeters Float?
+  workoutMinutes Int?
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model Device {
+  id          String   @id @default(uuid())
+  userId      String
+  deviceType  String
+  connectedAt DateTime?
+  lastSyncAt  DateTime?
+  meta        Json?
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model AuthToken {
+  token        String   @id
+  userId       String
+  expiresAt    DateTime
+  refreshToken String?
+  user         User     @relation(fields: [userId], references: [id])
+}

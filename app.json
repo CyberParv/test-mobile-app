@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "test-mobile-app",
+    "slug": "test-mobile-app",
+    "scheme": "testmobileapp",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ]
+  }
+}
